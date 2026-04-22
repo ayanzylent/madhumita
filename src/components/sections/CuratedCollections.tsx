@@ -1,46 +1,34 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
-const collectionCards = [
-  {
-    slug: "banarasi",
-    name: "Banarasi",
-    subtitle: "Varanasi's Finest Zari Work",
-    gradient: "from-[#8B1A1A] to-[#4A0E0E]",
-    count: "24 Pieces",
-  },
-  {
-    slug: "kanjivaram",
-    name: "Kanjivaram",
-    subtitle: "South India's Crown Jewel",
-    gradient: "from-[#5C1A1B] to-[#2A0A0B]",
-    count: "18 Pieces",
-  },
-  {
-    slug: "chanderi",
-    name: "Chanderi",
-    subtitle: "Ethereal Silk & Cotton",
-    gradient: "from-[#6B5B3E] to-[#3A3020]",
-    count: "16 Pieces",
-  },
-  {
-    slug: "bridal",
-    name: "Bridal Edit",
-    subtitle: "For Your Most Special Day",
-    gradient: "from-[#7A5C2E] to-[#3D2E17]",
-    count: "20 Pieces",
-  },
-];
+interface CollectionCard {
+  id: string;
+  slug: string;
+  name: string;
+  subtitle: string;
+  heroImage: string;
+  productCount: number;
+  accent: string;
+}
 
 export function CuratedCollections() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [collectionCards, setCollectionCards] = useState<CollectionCard[]>([]);
+
+  useEffect(() => {
+    fetch('/api/collections')
+      .then((res) => res.json())
+      .then((data) => setCollectionCards(data.collections || []))
+      .catch((err) => console.error("Failed to fetch collections", err));
+  }, []);
 
   return (
-    <section ref={ref} className="section-padding section-spacing bg-champagne">
+    <section id="collections" ref={ref} className="section-padding section-spacing bg-champagne">
       {/* Section Header */}
       <div className="text-center mb-14 lg:mb-20">
         <motion.span
@@ -77,10 +65,18 @@ export function CuratedCollections() {
           >
             <Link href={`/collections/${card.slug}`} className="group block">
               <div className="relative aspect-editorial rounded-sm overflow-hidden">
-                {/* Gradient background */}
-                <div
-                  className={`absolute inset-0 bg-gradient-to-b ${card.gradient} transition-transform duration-700 group-hover:scale-105`}
-                />
+                {/* Background Image */}
+                <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
+                  <Image
+                    src={card.heroImage}
+                    alt={card.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                  />
+                  {/* Overlay for text legibility */}
+                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors duration-500" />
+                </div>
 
                 {/* Decorative weave pattern overlay */}
                 <div
@@ -107,7 +103,7 @@ export function CuratedCollections() {
                   />
 
                   <span className="text-label text-gold/60 text-[10px] tracking-[0.25em] mb-2">
-                    {card.count}
+                    {card.productCount} Pieces
                   </span>
                   <h3 className="font-heading text-2xl lg:text-3xl text-warm-white mb-1 group-hover:text-gold transition-colors duration-300">
                     {card.name}

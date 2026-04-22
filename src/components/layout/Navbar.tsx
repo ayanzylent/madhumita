@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingBag, Menu, X, Heart } from "lucide-react";
@@ -8,17 +9,27 @@ import { useCartStore } from "@/lib/store";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/collections/banarasi", label: "Collections" },
+  { href: "/#hero", label: "Home" },
+  { href: "/#collections", label: "Collections" },
   { href: "/shop", label: "Shop" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { totalItems, toggleCart, isOpen: isCartOpen } = useCartStore();
+
+  const isHomePage = pathname === "/";
+
+  const headerBgClass = isHomePage
+    ? (isScrolled ? "glass-nav py-5" : "bg-transparent py-8")
+    : (isScrolled ? "bg-ivory/95 backdrop-blur-xl border-b border-charcoal/10 py-4 lg:py-5 shadow-sm" : "bg-ivory/90 backdrop-blur-xl border-b border-charcoal/5 py-5 lg:py-6");
+
+  const mainTextColor = isHomePage ? "text-warm-white" : "text-charcoal";
+  const mutedTextColor = isHomePage ? "text-warm-white/80" : "text-charcoal/80";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,17 +57,13 @@ export function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
-            ? "glass-nav py-5"
-            : "bg-transparent py-8"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${headerBgClass}`}
       >
         <div className="section-padding flex items-center justify-between">
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden text-warm-white hover:text-gold transition-colors z-50"
+            className={`lg:hidden ${mainTextColor} hover:text-gold transition-colors z-50`}
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -68,7 +75,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-label text-warm-white/80 hover:text-gold transition-colors duration-300 relative group"
+                className={`text-label ${mutedTextColor} hover:text-gold transition-colors duration-300 relative group`}
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full" />
@@ -78,7 +85,7 @@ export function Navbar() {
 
           {/* Logo — Center */}
           <Link href="/" className="absolute left-1/2 -translate-x-1/2">
-            <h1 className="text-2xl md:text-3xl font-heading tracking-[0.15em] text-warm-white uppercase">
+            <h1 className={`text-2xl md:text-3xl font-heading tracking-[0.15em] ${mainTextColor} uppercase`}>
               <span className="text-gold-gradient font-light">Madhumita</span>
             </h1>
           </Link>
@@ -89,7 +96,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-label text-warm-white/80 hover:text-gold transition-colors duration-300 relative group"
+                className={`text-label ${mutedTextColor} hover:text-gold transition-colors duration-300 relative group`}
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full" />
@@ -99,7 +106,7 @@ export function Navbar() {
             {/* Wishlist */}
             <Link
               href="/wishlist"
-              className="text-warm-white/80 hover:text-gold transition-colors"
+              className={`${mutedTextColor} hover:text-gold transition-colors`}
               aria-label="Wishlist"
             >
               <Heart size={20} />
@@ -108,7 +115,7 @@ export function Navbar() {
             {/* Cart */}
             <button
               onClick={toggleCart}
-              className="text-warm-white/80 hover:text-gold transition-colors relative"
+              className={`${mutedTextColor} hover:text-gold transition-colors relative`}
               aria-label="Open cart"
             >
               <ShoppingBag size={20} />
@@ -127,7 +134,7 @@ export function Navbar() {
           {/* Mobile — Cart Icon */}
           <button
             onClick={toggleCart}
-            className="lg:hidden text-warm-white/80 hover:text-gold transition-colors relative"
+            className={`lg:hidden ${mutedTextColor} hover:text-gold transition-colors relative`}
             aria-label="Open cart"
           >
             <ShoppingBag size={22} />

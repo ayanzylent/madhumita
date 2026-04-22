@@ -104,7 +104,7 @@ export default function ContactPage() {
                 />
               </div>
 
-              <Button className="w-full sm:w-auto bg-charcoal text-warm-white hover:bg-charcoal-light text-label px-10 py-6 rounded-sm">
+              <Button className="w-full sm:w-auto bg-charcoal text-warm-white hover:bg-charcoal-light px-10 py-6 rounded-sm">
                 Send Message →
               </Button>
             </form>

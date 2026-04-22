@@ -181,9 +181,18 @@
     background: linear-gradient(90deg, transparent, #C9A96E, transparent);
   }
 
-  /* Hero gradient overlay */
+  /* Hero gradient overlay — Bengali silk-inspired deep crimson */
   .hero-gradient {
-    background: radial-gradient(ellipse at 30% 50%, #8B1A1A 0%, #4A0E0E 50%, #1A1A1A 100%);
+    background:
+      radial-gradient(ellipse at 25% 40%, #8B1A1A 0%, transparent 55%),
+      radial-gradient(ellipse at 70% 70%, #4A0E0E 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, #2A0808 0%, #1A1A1A 100%);
+  }
+
+  /* Vertical writing mode for Bengali decorative text */
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
   }
 
   /* Glassmorphism for nav */
@@ -281,6 +290,26 @@
 }
 .gold-shimmer:hover::after {
   left: 100%;
+}
+
+/* Hero scroll indicator animations (CSS-only, no JS overhead) */
+@keyframes fade-in-late {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+.animate-fade-in-late {
+  opacity: 0;
+  animation: fade-in-late 0.8s ease-out 2s forwards;
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 1.5s ease-in-out infinite;
 }
 
 /* ============================================

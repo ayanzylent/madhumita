@@ -51,7 +51,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             <Button
               onClick={onClose}
               asChild
-              className="bg-charcoal text-warm-white hover:bg-charcoal-light text-label px-8 py-3 rounded-sm"
+              className="bg-charcoal text-warm-white hover:bg-charcoal-light px-8 py-3 rounded-sm"
             >
               <Link href="/shop">Continue Shopping</Link>
             </Button>
@@ -151,7 +151,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                 Shipping calculated at checkout
               </p>
 
-              <Button className="w-full bg-charcoal text-warm-white hover:bg-charcoal-light text-label py-6 rounded-sm">
+              <Button className="w-full bg-charcoal text-warm-white hover:bg-charcoal-light py-6 rounded-sm">
                 Place Inquiry
               </Button>
 

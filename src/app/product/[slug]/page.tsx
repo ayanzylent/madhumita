@@ -164,7 +164,7 @@ export default function ProductPage({
                     {Math.round(
                       ((product.originalPrice - product.price) /
                         product.originalPrice) *
-                        100
+                      100
                     )}
                     % OFF
                   </Badge>
@@ -217,11 +217,10 @@ export default function ProductPage({
                   <button
                     key={color.hex}
                     onClick={() => setSelectedColorIndex(i)}
-                    className={`w-10 h-10 rounded-full transition-all duration-300 ${
-                      i === selectedColorIndex
+                    className={`w-10 h-10 rounded-full transition-all duration-300 ${i === selectedColorIndex
                         ? "ring-2 ring-gold ring-offset-2 ring-offset-ivory"
                         : "hover:ring-1 hover:ring-charcoal/20 hover:ring-offset-1"
-                    }`}
+                      }`}
                     style={{ backgroundColor: color.hex }}
                     title={color.name}
                   />
@@ -255,7 +254,7 @@ export default function ProductPage({
             <div className="flex gap-3 mb-6">
               <Button
                 onClick={handleAddToCart}
-                className="flex-1 bg-charcoal text-warm-white hover:bg-charcoal-light text-label py-6 rounded-sm gap-2"
+                className="flex-1 bg-charcoal text-warm-white hover:bg-charcoal-light py-6 rounded-sm gap-2"
               >
                 <ShoppingBag size={16} />
                 Add to Bag
@@ -263,9 +262,8 @@ export default function ProductPage({
               <Button
                 variant="outline"
                 onClick={() => toggleItem(product.id)}
-                className={`px-5 py-6 rounded-sm border-charcoal/10 ${
-                  wishlisted ? "bg-red-50 border-red-200" : ""
-                }`}
+                className={`px-5 py-6 rounded-sm border-charcoal/10 ${wishlisted ? "bg-red-50 border-red-200" : ""
+                  }`}
               >
                 <Heart
                   size={18}

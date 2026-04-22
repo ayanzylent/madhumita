@@ -4,9 +4,9 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ProductCard } from "@/components/product/ProductCard";
 import type { Product } from "@/lib/data/types";
-import type { Collection } from "@/lib/data/types";
 import { collections as allCollections } from "@/lib/data/collections";
 import { use } from "react";
+import Image from "next/image";
 
 export default function CollectionPage({
   params,
@@ -53,15 +53,36 @@ export default function CollectionPage({
     <div className="min-h-screen bg-ivory">
       {/* Collection Hero */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `
-              radial-gradient(ellipse at 50% 50%, ${collection.accent}44 0%, transparent 50%),
-              linear-gradient(170deg, #1A1A1A 0%, #2A0A0B 30%, ${collection.accent}33 60%, #1A1A1A 100%)
-            `,
-          }}
-        />
+        {collection.heroImage ? (
+          <div className="absolute inset-0">
+            <Image
+              src={collection.heroImage}
+              alt={collection.name}
+              fill
+              className="object-cover"
+              priority
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `
+                  linear-gradient(to bottom, rgba(26,26,26,0.5) 0%, rgba(26,26,26,0.8) 100%),
+                  radial-gradient(ellipse at 50% 50%, ${collection.accent}33 0%, transparent 70%)
+                `,
+              }}
+            />
+          </div>
+        ) : (
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `
+                radial-gradient(ellipse at 50% 50%, ${collection.accent}44 0%, transparent 50%),
+                linear-gradient(170deg, #1A1A1A 0%, #2A0A0B 30%, ${collection.accent}33 60%, #1A1A1A 100%)
+              `,
+            }}
+          />
+        )}
         <div
           className="absolute inset-0 opacity-10"
           style={{

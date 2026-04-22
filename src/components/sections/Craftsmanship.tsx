@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 
 const craftDetails = [
   {
@@ -65,14 +66,12 @@ export function Craftsmanship() {
         >
           <div className="aspect-portrait rounded-sm overflow-hidden relative">
             {/* Artisan weaving visual */}
-            <div
-              className="w-full h-full"
-              style={{
-                background: `
-                  radial-gradient(ellipse at 50% 40%, rgba(201, 169, 110, 0.2) 0%, transparent 50%),
-                  linear-gradient(170deg, #F5EFE6 0%, #E8D5C4 30%, #D4C5A0 60%, #C9A96E 100%)
-                `,
-              }}
+            <Image
+              src="/images/textures/artisan-loom.png"
+              alt="Artisan weaving silk on an ancient handloom"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
 
             {/* Weave pattern overlay */}
